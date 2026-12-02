@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Instrument_Serif } from 'next/font/google'
+import Script from 'next/script'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 
@@ -35,7 +36,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${jakarta.variable} ${instrument.variable}`}>
       {/* Browser extensions (e.g. ColorZilla) inject attributes on <body> before hydration */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        {/* SuperMIA chat widget */}
+        <Script id="supermia-bot-code" strategy="afterInteractive">
+          {`window.botCode = "XSRAY6L";`}
+        </Script>
+        <Script
+          id="supermia-widget"
+          src="https://alpha.supermia.ai/builder.js"
+          data-bot-code="XSRAY6L"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   )
 }
